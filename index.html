@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Portfolio | QCU Student</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <div class="logo">IT_<span>Portfolio</span></div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <div class="theme-switch-wrapper">
+    <label class="theme-switch" for="checkbox">
+        <input type="checkbox" id="checkbox" />
+        <div class="slider round">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+        </div>
+    </label>
+</div>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+<section id="hero">
+    <div class="particles-container"></div>
+    <div class="hero-content">
+        <h1>Building the future of <br>
+            <span id="typed-text" class="highlight"></span>
+        </h1>
+        <p>IT Student at Quezon City University | Full-Stack Aspirant | Gamer</p>
+        <div class="hero-btns">
+            <a href="#projects" class="btn primary">View My Work</a>
+            <a href="#contact" class="btn secondary">Contact Me</a>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="container">
+    <h2 class="section-title">My Story</h2>
+    <div class="story-wrapper">
+        <div class="story-image">
+            <div class="image-placeholder">
+                <i class="fas fa-code-branch"></i>
+            </div>
+        </div>
+        <div class="story-content">
+            <h3>From Gamer to <span class="highlight">Developer</span></h3>
+            <p>
+                My journey into Information Technology started with a curiosity for how games like <strong>Valorant</strong> work behind the scenes. What began as simple gaming sessions turned into a passion for building tools that solve real-world problems.
+            </p>
+            <p>
+                Currently an <strong>IT Student at Quezon City University</strong>, I spend my time bridging the gap between hardware (Arduino/ESP32) and the web. Whether I'm debugging a <em>Snake Game</em> logic or designing a <em>FinTech app</em> for students, I'm always looking for the next challenge.
+            </p>
+            <p>
+                Outside of coding, you’ll find me tinkering with my motorcycle, listening to OPM, or strategizing my next rank-up match. I believe that being a great developer is about more than just syntax—it's about the story behind the code.
+            </p>
+            <a href="#contact" class="btn secondary">Let's Connect</a>
+        </div>
+    </div>
+</section>
+
+<section id="resume" class="container">
+    <div class="resume-grid">
+        
+        <div class="timeline-column">
+            <h2 class="section-title-small"><i class="fas fa-graduation-cap"></i> Education</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="date">2023 - Present</span>
+                    <h4>BS Computer Engineering</h4>
+                    <p class="institution">Quezon City University (QCU)</p>
+                    <p class="description">Specializing in system logic and web-based tools. Current projects involve Digital Logic Gate Simulators and Arduino-based automation.</p>
+                </div>
+                </div>
+        </div>
+
+        <div class="timeline-column">
+            <h2 class="section-title-small"><i class="fas fa-briefcase"></i> Experience & Jobs</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="date">2025 - Present</span>
+                    <h4>Freelance Web Developer</h4>
+                    <p class="institution">Remote / Self-Employed</p>
+                    <p class="description">Building responsive landing pages and gaming tools (like ValRoulette) for clients using HTML, CSS, and JavaScript.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="date">Feb 2026</span>
+                    <h4>Project Lead: Digital Logic Simulator</h4>
+                    <p class="institution">Academic Project</p>
+                    <p class="description">Designed and deployed a web-based learning tool for fellow engineering students to visualize logic gates.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+        <section id="projects" class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="project-grid">
+
+                <article class="project-card">
+                    <div class="project-info">
+                        <h3>PokeMatchupLab</h3>
+                        <p>A data-driven tool for analyzing Pokémon type advantages and team synergy.</p>
+                        <div class="tags"><span>JavaScript</span> <span>JSON</span> <span>Logic</span></div>
+                        <div class="project-links">
+                            <a href="https://Pokematchupsulek.netlify.app" target="_blank" class="demo-link">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-info">
+                        <h3>Snake Game (Ahas)</h3>
+                        <p>Classic "Ahas" recreation focusing on coordinate systems and collision logic.</p>
+                        <div class="tags"><span>Canvas API</span> <span>Algorithms</span></div>
+                        <div class="project-links">
+                            <a href="https://ahasnisav.netlify.app" target="_blank" class="demo-link">
+                                <i class="fas fa-gamepad"></i> Play Now
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-info">
+                        <h3>ValRoulette</h3>
+                        <p>Mobile-responsive agent randomizer for Valorant. Focuses on random number generation.</p>
+                        <div class="tags"><span>Mobile-First</span> <span>UI/UX</span></div>
+                        <details>
+                            <summary>Technical Breakdown</summary>
+                            <p>Uses Math.random() mapped to an agent array. Designed with CSS Flexbox for mobile accessibility.</p>
+                        </details>
+                    </div>
+                </article>
+
+                <article class="project-card work-in-progress">
+                    <div class="project-info">
+                        <div class="status-badge">In Development</div>
+                        <h3>SAVe: ipon buddy</h3>
+                        <p>Fintech concept for Filipino students to track their savings goals and "ipon" progress.</p>
+                        <div class="tags"><span>FinTech</span> <span>Data Persistence</span></div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="skills" class="container">
+            <h2 class="section-title">Technical Toolkit</h2>
+            <div class="skills-wrapper">
+                <div class="skill-category">
+                    <h4>Development</h4>
+                    <p>HTML5, CSS3, JavaScript, Python, C++</p>
+                </div>
+                <div class="skill-category">
+                    <h4>Tools & Platforms</h4>
+                    <p>Git, GitHub, VS Code, Netlify, Arduino IDE</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-card">
+                <p>Looking for a dedicated IT intern or collaborator? Let's talk!</p>
+                <a href="mailto:your-email@example.com" class="btn primary">Send an Email</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 | Developed by an IT Student @ QCU</p>
+            <div class="socials">
+                <a href="https://github.com/wakkaduu"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" title="Go to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
