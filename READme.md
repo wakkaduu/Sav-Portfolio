@@ -1,6 +1,6 @@
-# My Engineering Portfolio 🚀
+# My IT Portfolio 🚀
 
-This is my professional portfolio website built to showcase my projects as a **Computer Engineering Student**.
+This is my professional portfolio website built to showcase my projects as a **IT Student**.
 
 ## 🛠 Tech Stack
 - **Frontend:** HTML5, CSS3, JavaScript
@@ -13,4 +13,4 @@ This is my professional portfolio website built to showcase my projects as a **C
 3. **Crypto Tracker** - Real-time API integration.
 
 ---
-*Created by [Your Name]*
+*Created by Lawrence Savariz*
