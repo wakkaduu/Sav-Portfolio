@@ -13,12 +13,17 @@
     <header>
         <nav class="container">
             <div class="logo"><span>Sav</span></div>
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#hero">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="assets/resume/SavarizCV.pdf" target="_blank" class="resume-btn">
+                    <i class="fas fa-file-arrow-down"></i> <span class="resume-btn-text">Resume</span>
+                </a>
                 <div class="theme-switch-wrapper">
                     <label class="theme-switch" for="checkbox">
                         <input type="checkbox" id="checkbox" />
@@ -28,7 +33,10 @@
                         </div>
                     </label>
                 </div>
-            </ul>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
         </nav>
     </header>
 
@@ -39,7 +47,7 @@
                 <h1>Building the future of <br>
                     <span id="typed-text" class="highlight"></span>
                 </h1>
-                <p>3rd Year Information Technology Student | Quezon City University </p>
+                <p>4th Year Information Technology Student | Quezon City University </p>
                 <div class="hero-btns">
                     <a href="#projects" class="btn primary">View My Work</a>
                     <a href="#contact" class="btn secondary">Contact Me</a>
@@ -51,18 +59,18 @@
             <h2 class="section-title">My Story</h2>
             <div class="story-wrapper">
                 <div class="story-image">
-                    <img src="assets/Profile.jpg" alt="Lawrence Savariz" class="story-img">
+                    <img src="assets/profile.jpg" alt="Lawrence Savariz" class="story-img">
                 </div>
                 <div class="story-content">
-                    <h3>IT Logic, <span class="highlight">Social Connection</span></h3>
+                    <h3>IT Systems & Embedded Design, <span class="highlight">Collaborative Leadership</span></h3>
                     <p>
-                        I am a 3rd-year Information Technology student at <strong>Quezon City University</strong> and a consistent honor student since elementary. While I thrive in technical systems, my excellence in English subjects gives me a unique edge in leadership and communication.
+                        I am a fourth-year BS Information Technology student at <strong>Quezon City University</strong> with a focus on systems analysis, AI tool integration, and embedded hardware prototyping.
                     </p>
                     <p>
-                        My friends call me a <strong>"Social Butterfly,"</strong> a trait I bring to my roles as a project lead, a part-time Lalamove rider, and a dedicated caretaker of 6 cats and 7 dogs. I believe in being better every day, driven by a vision that knows no limits.
+                        I led a student research team investigating online security behaviors and phishing susceptibility, and I enjoy hands-on technical work spanning IoT hardware systems, spec-driven prototyping, and technical documentation.
                     </p>
                     <p>
-                        When the screen goes dark, I'm a multi-instrumentalist playing the <strong>Guitar, Ukulele, and Piano</strong>. In the gaming world, I’m a former LoL tournament dominator and a current Valorant main with an <strong>82% WR on Neon</strong> and 64% on Yoru.
+                        Outside of technology, I pursue music performance and creative projects, which strengthen my discipline, adaptability, and teamwork. I welcome opportunities to collaborate on research, embedded systems, and practical IT projects.
                     </p>
                     <a href="#contact" class="btn secondary">Let's Connect</a>
                 </div>
@@ -85,9 +93,15 @@
                             <span class="date">2023 - Present</span>
                             <h4>BS Information Technology</h4>
                             <p class="institution">Quezon City University (QCU)</p>
-                            <p class="description">Current 3rd-year student. Consistent Honor Student focusing on system logic and hardware integration.</p>
+                            <p class="description">Current 4th-year student. Consistent Honor Student focusing on system logic and hardware integration.</p>
                         </div>
 
+                        <div class="timeline-item">
+                            <span class="date">2026</span>
+                            <h4>Research Team Leader</h4>
+                            <p class="institution">Quezon City University</p>
+                            <p class="description">Led a quantitative cybersecurity research study on online security behaviors and phishing susceptibility. Published in IJLTEMAS Online Journal (ISSN 2278-2540).</p>
+                        </div>
 
                     </div>
                 </div>
@@ -95,13 +109,6 @@
                 <div class="timeline-column">
                     <h2 class="section-title-small"><i class="fas fa-briefcase"></i> Experience & Background</h2>
                     <div class="timeline">
-                        
-                        <div class="timeline-item">
-                            <span class="date">Grade 10 - 11 | Pandemic Era</span>
-                            <h4>Logistics & Supply Coordinator</h4>
-                            <p class="institution">Independent Fruit Vendor (Davao Source)</p>
-                            <p class="description">Managed the supply chain for Davao-sourced fruits (Durian, Mangosteen, Rambutan, etc.) during the pandemic. Handled inventory, vendor relations, and delivery logistics under restricted conditions.</p>
-                        </div>
 
                         <div class="timeline-item">
                             <span class="date">Grade 12 | Work Immersion</span>
@@ -139,6 +146,32 @@
 
                 <article class="project-card">
                     <div class="project-info">
+                        <h3>IoSoil — Smart Plant-Care System</h3>
+                        <p>A working smart plant-care prototype with soil monitoring, remote irrigation, and technology-assisted plant identification.</p>
+                        <div class="tags"><span>IoT</span> <span>Hardware</span> <span>Project Management</span></div>
+                        <div class="project-links">
+                            <a href="projects/iosoil.html" class="demo-link">
+                                <i class="fas fa-external-link-alt"></i> Project Details
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-info">
+                        <h3>Mock Interview Helper</h3>
+                        <p>An AI-assisted web app for accessible interview preparation, built independently with the Gemini API.</p>
+                        <div class="tags"><span>ReactJS</span> <span>Gemini API</span></div>
+                        <div class="project-links">
+                            <a href="projects/mock-interview-helper.html" class="demo-link">
+                                <i class="fas fa-external-link-alt"></i> Project Details
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-info">
                         <h3>Snake Game (Ahas)</h3>
                         <p>Classic "Ahas" recreation focusing on coordinate systems and collision logic.</p>
                         <div class="tags"><span>HTML5</span> <span>CSS3</span></div>
@@ -155,7 +188,11 @@
                         <h3>ValRoulette</h3>
                         <p>Agent randomizer for Valorant. Designed with mobile-first CSS Flexbox.</p>
                         <div class="tags"><span>Mobile-First</span> <span>Node.js</span></div>
-                       
+                        <div class="project-links">
+                            <a href="https://github.com/wakkaduu/ValRoulette/releases/latest" target="_blank" class="demo-link">
+                                <i class="fas fa-download"></i> Download
+                            </a>
+                        </div>
                     </div>
                 </article>
 
@@ -167,6 +204,36 @@
                         <div class="tags"><span>FinTech</span> <span>Node.js</span> <span>SQL</span> </div>
                     </div>
                 </article>
+
+                <article class="project-card">
+                    <div class="project-info">
+                        <h3>Stellar Level 3 — SavJar</h3>
+                        <p>A Stellar blockchain tip jar that activates two smart contracts in one transaction, with every transaction saved on-chain.</p>
+                        <div class="tags"><span>Stellar</span> <span>Blockchain</span> <span>dApp</span></div>
+                        <div class="project-links">
+                            <a href="projects/stellar-level3.html" class="demo-link">
+                                <i class="fas fa-external-link-alt"></i> Project Details
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="publications" class="container">
+            <h2 class="section-title">Publications</h2>
+            <div class="project-grid">
+                <article class="project-card">
+                    <div class="project-info">
+                        <h3>Online Security Behaviors as Predictors of Susceptibility to Simulated Phishing Attacks</h3>
+                        <p>A quantitative study among Computer Studies students at Quezon City University. Led the research team from planning through data analysis and presentation. Published in <strong>IJLTEMAS Online Journal</strong> (ISSN 2278-2540).</p>
+                        <div class="project-links">
+                            <a href="assets/research/certificate.pdf" target="_blank" class="demo-link">
+                                <i class="fas fa-file-pdf"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -176,61 +243,43 @@
                     
                     <div class="skill-group reveal">
                         <h4><i class="fas fa-microchip"></i> Core & System</h4>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>C++</span><span class="percentage">80%</span></div>
-                            <div class="progress-bar"><div class="fill" data-width="80%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>C#</span><span class="percentage">70%</span></div>
-                            <div class="progress-bar"><div class="fill" data-width="70%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>Java</span><span class="percentage">50%</span></div>
-                            <div class="progress-bar"><div class="fill" data-width="50%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>Python</span><span class="percentage">50%</span></div>
-                            <div class="progress-bar"><div class="fill" data-width="50%"></div></div>
+                        <div class="skill-tags">
+                            <span>C++</span>
+                            <span>C#</span>
+                            <span>Java</span>
+                            <span>Python</span>
                         </div>
                     </div>
 
                     <div class="skill-group reveal">
                         <h4><i class="fas fa-globe"></i> Web & Database</h4>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>HTML5 / CSS3</span><span class="percentage">70%</span></div>
-                            <div class="progress-bar"><div class="fill" data-width="70%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>JavaScript</span><span class="percentage">50%</span></div>
-                            <div class="progress-bar"><div class="fill" data-width="50%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>SQL</span><span class="percentage">50%</span></div>
-                            <div class="progress-bar"><div class="fill" data-width="50%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>VB.NET / C</span><span class="percentage">40%</span></div>
-                            <div class="progress-bar"><div class="fill" data-width="40%"></div></div>
+                        <div class="skill-tags">
+                            <span>HTML5 / CSS3</span>
+                            <span>JavaScript</span>
+                            <span>SQL</span>
+                            <span>VB.NET / C</span>
                         </div>
                     </div>
 
                     <div class="skill-group reveal">
                         <h4><i class="fas fa-music"></i> Creative Mastery</h4>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>Guitar</span><span class="percentage">95%</span></div>
-                            <div class="progress-bar"><div class="fill" data-width="95%"></div></div>
+                        <div class="skill-tags">
+                            <span>Guitar</span>
+                            <span>Ukulele</span>
+                            <span>Piano</span>
                         </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>Ukulele</span><span class="percentage">90%</span></div>
-                            <div class="progress-bar"><div class="fill" data-width="90%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>Piano</span><span class="percentage">40%</span></div>
-                            <div class="progress-bar"><div class="fill" data-width="40%"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span>Jukebox Mastery</span><span class="percentage">55%</span></div>
-                            <div class="progress-bar"><div class="fill" data-width="55%"></div></div>
+                    </div>
+
+                    <div class="skill-group reveal">
+                        <h4><i class="fas fa-diagram-project"></i> Systems & Tools</h4>
+                        <div class="skill-tags">
+                            <span>System Analysis</span>
+                            <span>UML</span>
+                            <span>Networking Fundamentals</span>
+                            <span>Cisco Packet Tracer</span>
+                            <span>Git & GitHub</span>
+                            <span>Node.js</span>
+                            <span>Gemini API</span>
                         </div>
                     </div>
 
@@ -257,7 +306,7 @@
             <div class="socials">
                 <a href="https://github.com/wakkaduu" target="_blank"><i class="fab fa-github"></i> GitHub</a>
                 <a href="https://www.facebook.com/savarizpogi" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
-                <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://www.linkedin.com/in/lawrence-savariz-561326308" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
             </div>
         </div>
     </footer>

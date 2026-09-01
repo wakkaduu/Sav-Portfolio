@@ -1,12 +1,14 @@
 // Change navigation background on scroll
 window.addEventListener('scroll', () => {
     const header = document.querySelector('header');
-    if (window.scrollY > 50) {
-        header.style.background = '#1e293b';
-        header.style.boxShadow = '0 10px 15px -3px rgba(0,0,0,0.1)';
-    } else {
-        header.style.background = 'transparent';
-        header.style.boxShadow = 'none';
+    if (header) {
+        if (window.scrollY > 50) {
+            header.style.background = '#1e293b';
+            header.style.boxShadow = '0 10px 15px -3px rgba(0,0,0,0.1)';
+        } else {
+            header.style.background = 'transparent';
+            header.style.boxShadow = 'none';
+        }
     }
 });
 
@@ -14,20 +16,22 @@ console.log("Portfolio Loaded Successfully!");
 
 const backToTopBtn = document.getElementById("backToTop");
 
-window.onscroll = function() {
-    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-        backToTopBtn.style.display = "block";
-    } else {
-        backToTopBtn.style.display = "none";
-    }
-};
+if (backToTopBtn) {
+    window.onscroll = function() {
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            backToTopBtn.style.display = "block";
+        } else {
+            backToTopBtn.style.display = "none";
+        }
+    };
 
-backToTopBtn.addEventListener("click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+    backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     });
-});
+}
 
 const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
 const currentTheme = localStorage.getItem('theme');
@@ -35,7 +39,7 @@ const currentTheme = localStorage.getItem('theme');
 // Check for saved user preference
 if (currentTheme) {
     document.documentElement.classList.add(currentTheme);
-    if (currentTheme === 'light-theme') {
+    if (currentTheme === 'light-theme' && toggleSwitch) {
         toggleSwitch.checked = true;
     }
 }
@@ -50,7 +54,25 @@ function switchTheme(e) {
     }    
 }
 
-toggleSwitch.addEventListener('change', switchTheme, false);
+if (toggleSwitch) {
+    toggleSwitch.addEventListener('change', switchTheme, false);
+}
+
+// Mobile Hamburger Menu
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
+if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach((link) => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+}
 
 // Typing Effect Logic
 const typedTextSpan = document.querySelector("#typed-text");
@@ -84,7 +106,7 @@ function erase() {
 }
 
 document.addEventListener("DOMContentLoaded", function() { 
-  if (textArray.length) setTimeout(type, newTextDelay + 250);
+  if (typedTextSpan && textArray.length) setTimeout(type, newTextDelay + 250);
 });
 
 // Intersection Observer for Scroll Reveal
@@ -100,8 +122,8 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-// Target all sections and project cards
-document.querySelectorAll('section, .project-card, .skill-category').forEach((el) => {
+// Target all sections, project cards, and skill groups
+document.querySelectorAll('section, .project-card, .skill-group').forEach((el) => {
     el.classList.add('reveal'); // Automatically add the hidden class
     observer.observe(el);
 });

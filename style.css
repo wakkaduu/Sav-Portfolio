@@ -100,10 +100,25 @@ nav {
     color: var(--accent);
 }
 
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1600;
+}
+
 .theme-switch-wrapper {
     display: flex;
     align-items: center;
-    margin-left: 15px;
     flex-shrink: 0;
 }
 
@@ -398,6 +413,7 @@ h1 {
     flex-direction: column;
     justify-content: space-between; 
     transition: var(--transition);
+    min-height: 320px; /* ensure cards in a row have consistent height */
 }
 
 .project-card:hover {
@@ -413,6 +429,39 @@ h1 {
     padding: 4px 12px;
     border-radius: 50px;
     margin-right: 5px;
+}
+
+.project-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1 1 auto; /* allow project-info to grow so footers align */
+}
+
+.project-links {
+    margin-top: auto; /* push links to bottom for consistent alignment */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.demo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.demo-link:hover {
+    background: rgba(56, 189, 248, 0.1);
+    transform: translateY(-2px);
 }
 
 /* --- 8. Modern Skills Dashboard --- */
@@ -441,33 +490,26 @@ h1 {
     color: var(--accent);
 }
 
-.skill-info {
+.skill-tags {
     display: flex;
-    justify-content: space-between;
-    margin-bottom: 8px;
-    font-weight: 600;
-    font-size: 0.95rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
 }
 
-.percentage {
+.skill-tags span {
+    background: rgba(56, 189, 248, 0.1);
     color: var(--accent);
-    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    transition: var(--transition);
 }
 
-.progress-bar {
-    background: rgba(255, 255, 255, 0.05);
-    height: 10px;
-    border-radius: 20px;
-    margin-bottom: 1.5rem;
-    overflow: hidden;
-}
-
-.progress-bar .fill {
-    height: 100%;
-    background: var(--accent);
-    border-radius: 10px;
-    width: 0; /* Animated via JS */
-    transition: width 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+.skill-tags span:hover {
+    background: rgba(56, 189, 248, 0.2);
+    transform: translateY(-2px);
 }
 
 /* --- 9. Contact & Reveal --- */
@@ -541,10 +583,671 @@ footer {
         text-align: center;
     }
     .story-img { width: 200px; }
-    .nav-links { display: none; }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 260px;
+        background: var(--card-bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        transition: right 0.4s ease;
+        z-index: 1500;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .hamburger {
+        display: block;
+    }
 }
 
 @media (max-width: 500px) {
     .hero-btns { flex-direction: column; }
     .skills-dashboard { grid-template-columns: 1fr; }
+}
+
+/* --- 1. Custom Scrollbar --- */
+::-webkit-scrollbar {
+    width: 12px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--card-bg);
+    border-radius: 10px;
+    border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* --- 2. Variables & Base Reset --- */
+:root {
+    --bg: #0f172a;           /* Deep Navy */
+    --card-bg: #1e293b;      /* Slate Card */
+    --accent: #38bdf8;        /* Sky Blue */
+    --accent-hover: #7dd3fc;
+    --text: #f8fafc;          /* White */
+    --text-dim: #94a3b8;      /* Muted Gray */
+    --wip-orange: #f59e0b;    /* Amber for SAVe */
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.light-theme {
+    --bg: #f1f5f9;      
+    --card-bg: #ffffff;  
+    --text: #0f172a;    
+    --text-dim: #475569; 
+    --accent: #0ea5e9;   
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* --- 3. Navigation & Theme Toggle --- */
+header {
+    padding: 1.2rem 0;
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dim);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.resume-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--accent);
+    color: #fff;
+    padding: 0.5rem 1.1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.resume-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1600;
+}
+
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.theme-switch {
+    display: inline-block;
+    height: 34px;      
+    position: relative;
+    width: 70px;
+}
+
+.theme-switch input { display: none; }
+
+.slider {
+    background-color: #334155;
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: .4s;
+    border-radius: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+}
+
+.slider i {
+    font-size: 14px;
+    color: #facc15; 
+    z-index: 1;
+}
+
+.slider:before {
+    background-color: #fff;
+    bottom: 4px;
+    content: "";
+    height: 26px;     
+    left: 4px;
+    position: absolute;
+    transition: .4s;
+    width: 26px;      
+    border-radius: 50%;
+    z-index: 5;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+input:checked + .slider { background-color: var(--accent); }
+input:checked + .slider:before { transform: translateX(36px); }
+
+/* --- 4. Hero Section --- */
+#hero {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at center, rgba(56, 189, 248, 0.05) 0%, transparent 70%);
+}
+
+#hero::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    z-index: -2;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 50px 160px, var(--accent), rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: move-background 100s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes move-background {
+    from { transform: translate(0, 0); }
+    to { transform: translate(100px, 100px); }
+}
+
+#typed-text::after {
+    content: "|";
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+}
+
+.highlight {
+    color: var(--accent);
+}
+
+.hero-btns {
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.btn {
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 14px 0 rgba(56, 189, 248, 0.3);
+}
+
+.secondary {
+    border: 2px solid var(--accent);
+    color: var(--accent);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+/* --- 5. Story Section --- */
+#about {
+    padding: 100px 0;
+}
+
+.story-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.story-image {
+    display: flex;
+    justify-content: center;
+}
+
+.story-img {
+    width: 300px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
+    /* slides the image inside the frame up to focus on face */
+    object-position: 50% 83%; 
+    border: 3px solid var(--accent);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+}
+
+.story-img:hover {
+    transform: scale(1.03);
+    border-color: var(--accent-hover);
+}
+
+.story-content h3 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.story-content p {
+    color: var(--text-dim);
+    margin-bottom: 1.2rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* --- 6. Resume & Timeline --- */
+#resume {
+    padding: 80px 0;
+}
+
+.resume-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.section-title-small {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timeline {
+    border-left: 2px solid rgba(56, 189, 248, 0.3);
+    padding-left: 20px;
+    position: relative;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    left: -27px;
+    top: 5px;
+    box-shadow: 0 0 10px var(--accent);
+}
+
+.timeline-item .date {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.timeline-item h4 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.timeline-item .institution {
+    font-style: italic;
+    color: var(--text);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.timeline-item .description {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+/* --- 7. Project Grid --- */
+#projects {
+    padding: 100px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 4rem;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    align-items: stretch;
+}
+
+.project-card {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    transition: var(--transition);
+    min-height: 320px; /* ensure cards in a row have consistent height */
+}
+
+.project-card:hover {
+    transform: translateY(-12px);
+    border-color: var(--accent);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.tags span {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent);
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-right: 5px;
+}
+
+.project-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1 1 auto; /* allow project-info to grow so footers align */
+}
+
+.project-links {
+    margin-top: auto; /* push links to bottom for consistent alignment */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.demo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.demo-link:hover {
+    background: rgba(56, 189, 248, 0.1);
+    transform: translateY(-2px);
+}
+
+/* --- 8. Modern Skills Dashboard --- */
+.skills-dashboard {
+    display: grid;
+    /* This allows up to 3 columns if the screen is wide enough */
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); 
+    gap: 2.5rem;
+}   
+
+.skill-group {
+    background: rgba(30, 41, 59, 0.5);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(56, 189, 248, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.skill-group h4 {
+    margin-bottom: 2rem;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent);
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.skill-tags span {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    transition: var(--transition);
+}
+
+.skill-tags span:hover {
+    background: rgba(56, 189, 248, 0.2);
+    transform: translateY(-2px);
+}
+
+/* --- 9. Contact & Reveal --- */
+#contact {
+    padding: 100px 0;
+    text-align: center;
+}
+
+.contact-card {
+    background: linear-gradient(135deg, var(--card-bg), #111827);
+    padding: 3.5rem 2rem;
+    border-radius: 24px;
+    max-width: 700px; 
+    margin: 0 auto; 
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#backToTop {
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99;
+    background-color: var(--accent);
+    color: #fff;
+    padding: 15px;
+    border-radius: 50%;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* --- 10. Footer & Responsive --- */
+footer {
+    padding: 50px 0;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 100px;
+}
+
+.socials {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.socials a {
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.socials a:hover {
+    color: var(--accent);
+}
+
+@media (max-width: 900px) {
+    .story-wrapper, .resume-grid, .skills-dashboard {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .story-img { width: 200px; }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 260px;
+        background: var(--card-bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        transition: right 0.4s ease;
+        z-index: 1500;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .hamburger {
+        display: block;
+    }
+}
+
+@media (max-width: 500px) {
+    .hero-btns { flex-direction: column; }
+    .skills-dashboard { grid-template-columns: 1fr; }
+    .resume-btn-text { display: none; }
+    .resume-btn { padding: 0.5rem 0.7rem; }
 }
