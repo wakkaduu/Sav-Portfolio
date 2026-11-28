@@ -1,0 +1,30 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+
+# Testing & verification
+/playwright-report/
+/test-results/
+/reports/phase1-screenshots/
+/reports/phase2-screenshots/
+/reports/phase2-1-screenshots/
+/reports/phase2-1b-screenshots/
+/reports/phase2-2-screenshots/
+/reports/phase2-3-screenshots/
+/reports/phase3-screenshots/
+/reports/phase2-recordings/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS / Editor
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
