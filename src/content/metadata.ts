@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const siteUrl = "https://sav-portfolio-chi.vercel.app";
+export const siteUrl = "https://savariz.vercel.app";
 
 export const homeTitle = "SAV. — Lawrence Savariz, independent developer";
 export const homeDescription =

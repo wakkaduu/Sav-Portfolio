@@ -1,6 +1,6 @@
 # SAV. — OPEN IT UP.
 
-The software engineering portfolio of Lawrence Savariz. Explore seven case studies and the project archive at [sav-portfolio-chi.vercel.app](https://sav-portfolio-chi.vercel.app/).
+The software engineering portfolio of Lawrence Savariz. Explore seven case studies and the project archive at [savariz.vercel.app](https://savariz.vercel.app/).
 
 ## Run locally
 
